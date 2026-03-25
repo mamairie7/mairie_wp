@@ -1,0 +1,204 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                                                                    ║
+║    🔑 GUIDE DE CONNEXION LARAVEL - RÉSOLUTION COMPLÈTE            ║
+║                                                                    ║
+║    Problème: "Cannot connect to Laravel"                          ║
+║    Cause: PortalController loading issue + caching problems       ║
+║                                                                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+📊 DIAGNOSTIC EFFECTUÉ
+══════════════════════════════════════════════════════════════════════
+
+✅ BASE DE DONNÉES: OPÉRATIONNELLE
+   • 8 utilisateurs actifs
+   • Table 'users' présente
+   • Toutes les colonnes OK
+
+✅ UTILISATEURS DISPONIBLES:
+   • admin@mairie.local           ✓ Actif  ✓ Password OK
+   • julessane94@gmail.com         ✓ Actif  ✓ Password OK
+   • mahou@gmail.com               ✓ Actif  ✓ Password OK
+   • agent@mairie.local            ✓ Actif  ✓ Password OK
+   • superviseur@mairie.local      ✓ Actif  ✓ Password OK
+   + 3 autres utilisateurs
+
+⚠️ PROBLÈME DÉTECTÉ: 
+   Laravel ne peut pas charger le contrôleur PortalController
+   Cause probable: Cache de Laravel ou autoload Composer
+
+🔧 SOLUTION: 3 étapes à suivre
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                   ✅ ÉTAPE 1: NETTOYER LE CACHE                   ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Exécutez ces commandes dans PowerShell:
+
+    cd C:\xampp\htdocs\mairie_wp\backend-laravel
+    
+    php artisan cache:clear
+    php artisan config:clear
+    php artisan view:clear
+    php artisan route:clear
+
+✓ Attendez la fin de chaque commande
+✓ Vous devriez voir: "Cache cleared successfully"
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                ✅ ÉTAPE 2: REGÉNÉRER L'AUTOLOAD                   ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Si Composer est installé (recommandé):
+
+    cd C:\xampp\htdocs\mairie_wp\backend-laravel
+    composer dump-autoload
+
+OU
+
+    composer dump-autoload -o
+
+Si ça ne fonctionne pas, composer.phar peut être utilisé:
+
+    php composer.phar dump-autoload
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                   ✅ ÉTAPE 3: TESTER LA CONNEXION                ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Option A - Via Apache/XAMPP (recommandé):
+
+1. Allez dans votre navigateur
+2. Ouvrez: https://localhost/mairie_wp/backend-laravel/public/connexion
+3. Identifiants:
+   Email: admin@mairie.local
+   Password: Baye1974@
+
+Option B - Via serveur Laravel local:
+
+1. Terminal: cd C:\xampp\htdocs\mairie_wp\backend-laravel
+2. Démarrer le serveur: php artisan serve
+3. Ouvrez: http://localhost:8000/connexion
+4. Où utilisez: http://127.0.0.1:8000/connexion
+5. Identifiants: (même qu'Option A)
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                   🆘 SI ÇA NE FONCTIONNE TOUJOURS PAS             ║
+╚════════════════════════════════════════════════════════════════════╝
+
+OPTION 1: Vérifier les logs
+──────────────────────────────────────────────────────────────────
+
+Fichier de log: 
+    C:\xampp\htdocs\mairie_wp\backend-laravel\storage\logs\laravel.log
+
+Ouvrez le fichier et cherchez les dernières lignes avec ERROR.
+Partagez les erreurs pour obtenir de l'aide.
+
+Alternative - Via PHP:
+    cd C:\xampp\htdocs\mairie_wp
+    php diagnostic-laravel-simple.php
+
+
+OPTION 2: Vérifier que le contrôleur existe
+──────────────────────────────────────────────────────────────────
+
+    cd C:\xampp\htdocs\mairie_wp\backend-laravel
+    php -l app/Http/Controllers/Web/PortalController.php
+
+Vous devriez voir: "No syntax errors detected"
+
+Si erreur: Il y a un problème de syntaxe PHP dans le contrôleur.
+
+
+OPTION 3: Tester avec une requête directe
+──────────────────────────────────────────────────────────────────
+
+Exécutez depuis PowerShell:
+
+    cd C:\xampp\htdocs\mairie_wp\backend-laravel
+    php artisan tinker
+    >>> App\Http\Controllers\Web\PortalController::class
+    >>> exit
+
+Si vous voyez la classe, l'autoload fonctionne.
+
+
+OPTION 4: Réinstaller les dépendances
+──────────────────────────────────────────────────────────────────
+
+⚠️ À faire seulement si les autres solutions ne marche pas:
+
+    cd C:\xampp\htdocs\mairie_wp\backend-laravel
+    rm -r vendor
+    rm composer.lock
+    composer install
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    💡 POINTS IMPORTANTS                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+✓ Les utilisateurs EXISTENT dans la BD
+✓ Les passwords sont CORRECTS
+✓ Le contrôleur existe et est syntaxiquement OK
+✓ C'est juste un problème de CACHE/AUTOLOAD de Laravel
+
+✓ Une fois le cache vidé et l'autoload régénéré, 
+  tout devrait fonctionner immédiatement
+
+✓ Si vous voyez un écran blanc, les logs contiennent l'erreur exacte
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    📋 CHECKLIST RAPIDE                            ║
+╚════════════════════════════════════════════════════════════════════╝
+
+□ Vous avez exécuté php artisan cache:clear ?
+□ Vous avez exécuté php artisan config:clear ?
+□ Vous avez exécuté php artisan view:clear ?
+□ Vous avez exécuté composer dump-autoload ?
+□ Vous avez vérifi qu'Apache/PHP tournent ?
+□ Vous avez essayé une URL exacte https://localhost/mairie_wp/...
+□ Vous avez vérifié le log Laravel pour les erreurs ?
+
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    🎯 RÉSUMÉ DES CREDENTIALS                      ║
+╚════════════════════════════════════════════════════════════════════╝
+
+Administrateur Principal:
+   Email: admin@mairie.local
+   Password: Baye1974@
+   Rôle: Administrateur système
+   BD: mairie_laravel_db.users (ID: 4)
+
+Autres utilisateurs disponibles:
+   jules@gmail.com                 (Citoyen)
+   julessane94@gmail.com           (Citoyen)
+   mahou@gmail.com                 (Citoyen)
+   agent@mairie.local              (Agent municipal)
+   superviseur@mairie.local        (Superviseur)
+   sup@gmail.com                   (Superviseur)
+
+
+═══════════════════════════════════════════════════════════════════════
+
+Pour plus d'aide, consultez les fichiers:
+    • diagnostic-laravel-simple.php → Diagnostic BD
+    • maintenance.php              → Maintenance générale
+    • GUIDE_MAINTENANCE.md         → Guide complet
+
+═══════════════════════════════════════════════════════════════════════
+
+Généré: 22 mars 2026
+Diagnostic: Complet
+Cache: À nettoyer
+Status: Prêt pour reconnexion
+
+═══════════════════════════════════════════════════════════════════════
